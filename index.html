@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quick Car | Executive Connect</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,sans-serif;
+}
+
+body{
+min-height:100vh;
+background-color:#0b0f19;
+color:#f1f5f9;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px 20px;
+position:relative;
+overflow-x:hidden;
+}
+
+body::before{
+content:"";
+position:fixed;
+top:-10%;
+right:-10%;
+width:50vw;
+height:50vh;
+background:radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%);
+z-index:-1;
+}
+
+body::after{
+content:"";
+position:fixed;
+bottom:-10%;
+left:-10%;
+width:50vw;
+height:50vh;
+background:radial-gradient(circle, rgba(16,185,129,0.08) 0%, transparent 70%);
+z-index:-1;
+}
+
+#particles{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+z-index:-2;
+}
+
+.main-wrapper{
+display:flex;
+width:100%;
+max-width:1050px;
+background:rgba(17,24,39,0.6);
+backdrop-filter:blur(25px);
+-webkit-backdrop-filter:blur(25px);
+border:1px solid rgba(255,255,255,0.08);
+border-radius:32px;
+overflow:hidden;
+box-shadow:0 30px 60px rgba(0,0,0,0.4);
+animation:scaleUp 1s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+
+.profile-sidebar{
+flex:1;
+background:rgba(15,23,42,0.7);
+border-right:1px solid rgba(255,255,255,0.05);
+padding:60px 40px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+gap:24px;
+}
+
+.logo-wrapper{
+position:relative;
+padding:10px;
+}
+
+.profile-sidebar img{
+width:150px;
+height:auto;
+border-radius:24px;
+filter:drop-shadow(0 10px 20px rgba(99,102,241,0.3));
+animation:float 4s ease-in-out infinite;
+}
+
+.company-info h1{
+font-size:26px;
+font-weight:700;
+letter-spacing:0.5px;
+background:linear-gradient(135deg,#fff 0%,#94a3b8 100%);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+margin-bottom:8px;
+}
+
+.company-info p{
+font-size:14px;
+color:#64748b;
+margin-bottom:15px;
+}
+
+.status-badge{
+display:inline-flex;
+align-items:center;
+gap:8px;
+font-size:13px;
+font-weight:600;
+color:#10b981;
+background:rgba(16,185,129,0.1);
+padding:8px 20px;
+border-radius:100px;
+border:1px solid rgba(16,185,129,0.2);
+}
+
+.status-badge::before{
+content:'';
+width:8px;
+height:8px;
+background:#10b981;
+border-radius:50%;
+box-shadow:0 0 10px #10b981;
+animation:pulse 2s infinite;
+}
+
+.links-section{
+flex:1.4;
+padding:50px 40px;
+display:flex;
+flex-direction:column;
+gap:16px;
+max-height:75vh;
+overflow-y:auto;
+scrollbar-width:thin;
+scrollbar-color:rgba(255,255,255,0.1) transparent;
+}
+
+.links-section::-webkit-scrollbar{
+width:6px;
+}
+
+.links-section::-webkit-scrollbar-thumb{
+background:rgba(255,255,255,0.1);
+border-radius:10px;
+}
+
+.link-card{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:18px 24px;
+background:rgba(255,255,255,0.02);
+border:1px solid rgba(255,255,255,0.05);
+border-radius:20px;
+text-decoration:none;
+color:#cbd5e1;
+transition:all 0.4s cubic-bezier(0.16,1,0.3,1);
+opacity:0;
+animation:slideIn 0.6s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+
+.link-card:nth-child(1){animation-delay:0.1s;}
+.link-card:nth-child(2){animation-delay:0.15s;}
+.link-card:nth-child(3){animation-delay:0.2s;}
+.link-card:nth-child(4){animation-delay:0.25s;}
+.link-card:nth-child(5){animation-delay:0.3s;}
+.link-card:nth-child(6){animation-delay:0.35s;}
+.link-card:nth-child(7){animation-delay:0.4s;}
+
+.card-left{
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+.icon-holder{
+width:48px;
+height:48px;
+border-radius:14px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:20px;
+background:rgba(255,255,255,0.05);
+color:#fff;
+transition:all 0.4s ease;
+}
+
+.card-info{
+display:flex;
+flex-direction:column;
+gap:2px;
+}
+
+.card-title{
+font-size:16px;
+font-weight:600;
+color:#f1f5f9;
+transition:color 0.3s ease;
+}
+
+.card-subtitle{
+font-size:12px;
+color:#64748b;
+}
+
+.arrow-action{
+font-size:14px;
+color:#475569;
+transform:translateX(0);
+transition:all 0.3s ease;
+}
+
+.link-card:hover{
+transform:translateX(6px);
+background:rgba(255,255,255,0.05);
+border-color:rgba(255,255,255,0.15);
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.link-card:hover .arrow-action{
+transform:translateX(4px);
+color:#fff;
+}
+
+.website:hover .icon-holder{
+background:#22c55e;
+box-shadow:0 0 15px rgba(34,197,94,0.4);
+}
+
+.facebook:hover .icon-holder{
+background:#1877f2;
+box-shadow:0 0 15px rgba(24,119,242,0.4);
+}
+
+.linkedin:hover .icon-holder{
+background:#0a66c2;
+box-shadow:0 0 15px rgba(10,102,194,0.4);
+}
+
+.instagram:hover .icon-holder{
+background:#e1306c;
+box-shadow:0 0 15px rgba(225,48,108,0.4);
+}
+
+.youtube:hover .icon-holder{
+background:#ff0000;
+box-shadow:0 0 15px rgba(255,0,0,0.4);
+}
+
+.tiktok:hover .icon-holder{
+background:#fff;
+color:#000;
+box-shadow:0 0 15px rgba(255,255,255,0.4);
+}
+
+.whatsapp:hover .icon-holder{
+background:#25D366;
+box-shadow:0 0 15px rgba(37,211,102,0.4);
+}
+
+@keyframes scaleUp{
+from{
+transform:scale(0.96);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+@keyframes slideIn{
+from{
+transform:translateY(20px);
+opacity:0;
+}
+to{
+transform:translateY(0);
+opacity:1;
+}
+}
+
+@keyframes float{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-8px);
+}
+}
+
+@keyframes pulse{
+0%{
+box-shadow:0 0 0 0 rgba(16,185,129,0.4);
+}
+70%{
+box-shadow:0 0 0 8px rgba(16,185,129,0);
+}
+100%{
+box-shadow:0 0 0 0 rgba(16,185,129,0);
+}
+}
+
+@media (max-width:850px){
+
+.main-wrapper{
+flex-direction:column;
+border-radius:24px;
+}
+
+.profile-sidebar{
+border-right:none;
+border-bottom:1px solid rgba(255,255,255,0.05);
+padding:40px 20px;
+}
+
+.profile-sidebar img{
+width:110px;
+}
+
+.links-section{
+padding:30px 20px;
+max-height:none;
+}
+
+.link-card{
+padding:14px 18px;
+}
+
+.icon-holder{
+width:42px;
+height:42px;
+font-size:18px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<div class="main-wrapper">
+
+<div class="profile-sidebar">
+
+<div class="logo-wrapper">
+<img src="./logo.png" alt="Quick Car Logo">
+</div>
+
+<div class="company-info">
+<h1>Quick Carx</h1>
+<p>Revolutionizing the automotive experience</p>
+<div class="status-badge">Active Workspace</div>
+</div>
+
+</div>
+
+<div class="links-section">
+
+<a class="link-card website" href="https://quickcar.app/en/" target="_blank">
+<div class="card-left">
+<div class="icon-holder">
+<i class="fa-solid fa-globe"></i>
+</div>
+
+<div class="card-info">
+<span class="card-title">Official Website</span>
+<span class="card-subtitle">Explore our main projects & services</span>
+</div>
+</div>
+
+<div class="arrow-action">
+<i class="fa-solid fa-chevron-right"></i>
+</div>
+</a>
+
+<a class="link-card facebook" href="https://www.facebook.com/quickcarsrent/" target="_blank">
+<div class="card-left">
+<div class="icon-holder">
+<i class="fab fa-facebook-f"></i>
+</div>
+
+<div class="card-info">
+<span class="card-title">Facebook Community</span>
+<span class="card-subtitle">Follow our latest news & updates</span>
+</div>
+</div>
+
+<div class="arrow-action">
+<i class="fa-solid fa-chevron-right"></i>
+</div>
+</a>
+
+<a class="link-card linkedin" href="https://www.linkedin.com/in/quick-car-48a483410/" target="_blank">
+<div class="card-left">
+<div class="icon-holder">
+<i class="fab fa-linkedin-in"></i>
+</div>
+
+<div class="card-info">
+<span class="card-title">LinkedIn Network</span>
+<span class="card-subtitle">Connect with our corporate profile</span>
+</div>
+</div>
+
+<div class="arrow-action">
+<i class="fa-solid fa-chevron-right"></i>
+</div>
+</a>
+
+<a class="link-card instagram" href="https://www.instagram.com/quickcar989/" target="_blank">
+<div class="card-left">
+<div class="icon-holder">
+<i class="fab fa-instagram"></i>
+</div>
+
+<div class="card-info">
+<span class="card-title">Instagram Feed</span>
+<span class="card-subtitle">Take a sneak peek behind the scenes</span>
+</div>
+</div>
+
+<div class="arrow-action">
+<i class="fa-solid fa-chevron-right"></i>
+</div>
+</a>
+
+<a class="link-card youtube" href="https://www.youtube.com/channel/UCarAi-VZRj2wRwdlyfkOiCA" target="_blank">
+<div class="card-left">
+<div class="icon-holder">
+<i class="fab fa-youtube"></i>
+</div>
+
+<div class="card-info">
+<span class="card-title">YouTube Channel</span>
+<span class="card-subtitle">Watch our premium video content</span>
+</div>
+</div>
+
+<div class="arrow-action">
+<i class="fa-solid fa-chevron-right"></i>
+</div>
+</a>
+
+<a class="link-card tiktok" href="https://www.tiktok.com/@quickcar4?lang=en" target="_blank">
+<div class="card-left">
+<div class="icon-holder">
+<i class="fab fa-tiktok"></i>
+</div>
+
+<div class="card-info">
+<span class="card-title">TikTok Creative</span>
+<span class="card-subtitle">Short engaging tech videos & trends</span>
+</div>
+</div>
+
+<div class="arrow-action">
+<i class="fa-solid fa-chevron-right"></i>
+</div>
+</a>
+
+<a class="link-card whatsapp" href="https://wa.me/201068874929" target="_blank">
+<div class="card-left">
+<div class="icon-holder">
+<i class="fab fa-whatsapp"></i>
+</div>
+
+<div class="card-info">
+<span class="card-title">WhatsApp Support</span>
+<span class="card-subtitle">Chat with us instantly anytime</span>
+</div>
+</div>
+
+<div class="arrow-action">
+<i class="fa-solid fa-chevron-right"></i>
+</div>
+</a>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+
+<script>
+tsParticles.load("particles", {
+
+particles:{
+number:{
+value:40,
+density:{
+enable:true,
+area:800
+}
+},
+
+color:{
+value:"#6366f1"
+},
+
+opacity:{
+value:0.15
+},
+
+size:{
+value:2
+},
+
+move:{
+enable:true,
+speed:0.8,
+direction:"none",
+random:true
+},
+
+links:{
+enable:true,
+distance:150,
+color:"#6366f1",
+opacity:0.08,
+width:1
+}
+},
+
+interactivity:{
+events:{
+onHover:{
+enable:true,
+mode:"grab"
+}
+},
+
+modes:{
+grab:{
+distance:150,
+links:{
+opacity:0.25
+}
+}
+}
+}
+
+});
+</script>
+
+</body>
+</html>
